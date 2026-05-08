@@ -1,0 +1,11 @@
+openai
+pymysql
+sqlalchemy
+numpy
+python-dotenv
+pypdf
+python-docx
+pandas
+scikit-learn
+fastapi
+uvicorn
