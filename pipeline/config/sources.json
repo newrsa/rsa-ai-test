@@ -1,0 +1,12 @@
+{
+  "allowed_extensions": [".xlsx"],
+  "minimum_file_size": 1024,
+  "expected_sources": [
+    {"universe": "Science", "patterns": ["*science*.xlsx"]},
+    {"universe": "Arts and Humanities", "patterns": ["*arts*humanities*.xlsx", "*humanities*.xlsx"]},
+    {"universe": "Commerce", "patterns": ["*commerce*.xlsx"]},
+    {"universe": "Management", "patterns": ["*management*.xlsx"]},
+    {"universe": "Law", "patterns": ["*law*.xlsx"]},
+    {"universe": "Interdisciplinary", "patterns": ["*interdisciplinary*.xlsx"]}
+  ]
+}

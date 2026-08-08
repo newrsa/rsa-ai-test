@@ -1,226 +1,63 @@
-# RAG Backend
+# RSA Career Knowledge Graph
 
-A production-ready **Retrieval-Augmented Generation** API built with FastAPI, PostgreSQL + pgvector, OpenAI, Claude, and AWS.
+Neo4j 5.x knowledge-graph assets for the Right Step Ahead career and aspiration platform. This repository contains the ontology baselines, normalized graph data, Cypher schema/load/validation scripts, and the Google Drive-to-Neo4j ingestion foundation.
 
----
+It intentionally contains **no web application, dashboard, tunnelling configuration, or frontend code**.
 
-## Architecture
+## What is included
 
-```
-Client
-  │
-  ▼
-FastAPI (ECS / EC2)
-  ├── POST /documents   → S3 (raw file) + PostgreSQL (chunks + embeddings)
-  └── POST /query       → pgvector similarity search → OpenAI / Claude → answer
-```
+| Area | Contents |
+|---|---|
+| `cypher/` | Neo4j 5.x constraints, indexes, loaders, migrations, integrity checks, and demonstration queries |
+| `data/` | Canonical CSV datasets and normalization/validation reports |
+| `ontology/` | Finalized universe ontology documents |
+| `docs/` | Requirements baseline, design decisions, migration guides, and project wiki |
+| `pipeline/` | Python and Airflow foundation for governed Google Drive ingestion |
 
-| Component       | Technology                          |
-|-----------------|-------------------------------------|
-| API             | Python 3.11 + FastAPI               |
-| Embeddings      | OpenAI text-embedding-3-large       |
-| LLMs            | OpenAI GPT-4o · Anthropic Claude    |
-| Vector store    | PostgreSQL 16 + pgvector            |
-| Object storage  | AWS S3                              |
-| Compute         | AWS ECS on EC2                      |
-| CI/CD           | GitHub Actions                      |
+The graph represents six career universes: Science, Arts and Humanities, Commerce, Management, Law, and Interdisciplinary.
 
----
+## Start here
 
-## Quick Start (local)
+1. Read the [architecture overview](docs/Architecture.md).
+2. Follow the [Neo4j setup and loading guide](docs/Neo4j-Setup-and-Loading.md).
+3. Run the [validation suite](docs/Validation-and-Regression.md).
+4. Review the [pipeline foundation](pipeline/README.md).
+5. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
 
-### Prerequisites
-- Docker & Docker Compose
-- Python 3.11+
-- AWS credentials (or LocalStack for S3 emulation)
+The original requirements sources are retained under [`docs/reference/`](docs/reference/), including the 300-question bank, structural-integrity test set, and GAS rulebook.
 
-### 1. Clone & configure
+## Load order
 
-```bash
-git clone https://github.com/your-org/rag-backend.git
-cd rag-backend
-cp .env.example .env
-# Fill in .env with your API keys
-```
+Copy the contents of `data/` to a folder named `rsa` inside the configured Neo4j import directory. Run the scripts in this order:
 
-### 2. Start the database
-
-```bash
-docker-compose -f docker/docker-compose.yml up -d db
+```text
+01_create_schema.cypher
+02_seed_universes.cypher
+03_load_canonical_nodes.cypher
+04_load_structural_relationships.cypher
+05_load_provenance.cypher
+06_migrate_interdisciplinary_v1_1_schema.cypher
+07_load_interdisciplinary_v1_1.cypher
+08_validate_interdisciplinary_v1_1.cypher
+09_migrate_remaining_universe_schemas.cypher
+10_load_remaining_universe_registries.cypher
+11_validate_remaining_universes.cypher
+30_integrity_validation.cypher
 ```
 
-### 3. Set up the schema
+Scripts use idempotent `MERGE` operations on governed identifiers so repeat execution does not intentionally create duplicate canonical entities.
 
-```bash
-pip install -r requirements.txt
-python scripts/setup_db.py
-```
+## Current GraphRAG status
 
-### 4. Run the API
+The repository supplies the governed graph foundation and query regression assets. Hybrid retrieval, embeddings, answer generation, and model serving are planned work; they are not represented here as production-complete features.
 
-```bash
-uvicorn app.main:app --reload
-```
+## Security
 
-API docs: http://localhost:8000/api/v1/docs
+- Never commit Neo4j passwords or Google service-account JSON files.
+- Use a restricted pipeline writer account and a separate read-only application account.
+- Treat source revisions as immutable and publish only batches that pass validation.
+- Review the public dataset and ontology licensing before redistribution outside the project.
 
-### 5. (Optional) Seed sample documents
+## Project status
 
-```bash
-python scripts/seed_data.py
-```
-
----
-
-## API Reference
-
-### Upload a document
-
-```bash
-curl -X POST http://localhost:8000/api/v1/documents \
-  -H "Authorization: Bearer <token>" \
-  -F "file=@my_document.pdf" \
-  -F 'metadata={"source":"manual"}'
-```
-
-### Query
-
-```bash
-curl -X POST http://localhost:8000/api/v1/query \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "question": "What is the main topic of the document?",
-    "provider": "openai",
-    "top_k": 5
-  }'
-```
-
-Response:
-
-```json
-{
-  "answer": "The document covers...",
-  "question": "What is the main topic...",
-  "provider": "openai",
-  "sources": [
-    {
-      "chunk_id": "...",
-      "document_id": "...",
-      "filename": "my_document.pdf",
-      "chunk_index": 3,
-      "content": "...",
-      "similarity": 0.921
-    }
-  ],
-  "cited_documents": ["my_document.pdf"]
-}
-```
-
-### Batch query
-
-```bash
-curl -X POST http://localhost:8000/api/v1/query/batch \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "questions": [
-      {"question": "First question"},
-      {"question": "Second question", "provider": "claude"}
-    ]
-  }'
-```
-
----
-
-## Testing
-
-```bash
-pytest -v                               # run all tests
-pytest tests/test_chunker.py -v        # unit tests only (no DB needed)
-pytest --cov=app --cov-report=html     # coverage report → htmlcov/index.html
-```
-
----
-
-## Deployment (ECS)
-
-Deployment is fully automated via GitHub Actions:
-
-1. Push to `main` → CI runs (lint + tests)
-2. Docker image is built and pushed to ECR
-3. ECS task definition is updated with the new image
-4. ECS service is updated (rolling deployment)
-
-### Required GitHub Secrets
-
-| Secret                  | Description                    |
-|-------------------------|--------------------------------|
-| `AWS_ACCESS_KEY_ID`     | IAM user with ECR + ECS access |
-| `AWS_SECRET_ACCESS_KEY` | IAM secret                     |
-
-All application secrets (OpenAI key, DB URL, etc.) are stored in **AWS Secrets Manager** and injected into the ECS task at runtime — they never touch GitHub.
-
-### Manual deploy
-
-```bash
-# Build
-docker build -f docker/Dockerfile -t rag-backend:local .
-
-# Run locally
-docker run -p 8000:8000 --env-file .env rag-backend:local
-```
-
----
-
-## Adding a New LLM Provider
-
-1. Create `app/core/providers/your_provider.py` implementing `BaseLLM`
-2. Register it in `app/core/llm.py` in `get_llm()`
-3. Add API key to `.env.example` and `app/config.py`
-4. Update `LLMProvider` type alias in `app/core/llm.py`
-
----
-
-## Project Structure
-
-```
-rag-backend/
-├── app/
-│   ├── main.py                  FastAPI app factory
-│   ├── config.py                Pydantic Settings
-│   ├── dependencies.py          Auth + DB injection
-│   ├── api/routes/
-│   │   ├── documents.py         Upload / list / delete
-│   │   ├── query.py             RAG query + batch
-│   │   └── health.py            Health probes
-│   ├── core/
-│   │   ├── chunker.py           Text → chunks
-│   │   ├── embeddings.py        OpenAI embeddings
-│   │   ├── llm.py               OpenAI + Claude LLMs
-│   │   └── retriever.py         pgvector search
-│   ├── db/
-│   │   ├── database.py          Async SQLAlchemy engine
-│   │   ├── models.py            Document + Chunk ORM
-│   │   └── migrations/          SQL migration files
-│   ├── services/
-│   │   ├── document_service.py  Ingest pipeline
-│   │   ├── s3_service.py        S3 upload / download
-│   │   └── rag_service.py       Query pipeline
-│   └── schemas/                 Pydantic I/O models
-├── tests/                       pytest test suite
-├── scripts/                     setup_db.py, seed_data.py
-├── docker/                      Dockerfile + docker-compose
-├── infra/                       ECS task definition
-├── .github/workflows/           CI + deploy pipelines
-├── .env.example                 Environment variable template
-├── CLAUDE.md                    AI coding context
-└── pyproject.toml               Ruff + mypy + pytest config
-```
-
----
-
-## License
-
-MIT
-"# rsa-ai-test" 
+The database baseline and universe migrations are available. The ingestion pipeline currently handles source discovery, changed-file detection, immutable staging, workbook validation, manifest tracking, and Neo4j ingestion audit records. Per-universe workbook normalization and GraphRAG are the next development increments.
