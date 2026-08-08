@@ -9,6 +9,7 @@ This wiki explains how the RSA career ontology is represented, loaded, governed,
 - [Validation and regression](Validation-and-Regression.md)
 - [Data governance](Data-Governance.md)
 - [GraphRAG roadmap](GraphRAG-Roadmap.md)
+- [Backend query and aspirant contract](Backend-Query-and-Aspirant-Contract.md)
 - [Requirements and test baseline](00_requirements_and_test_baseline.md)
 - [Schema design](03_schema_design.md)
 - [Cypher guide](06_cypher_guide.md)

@@ -21,6 +21,7 @@ The graph represents six career universes: Science, Arts and Humanities, Commerc
 2. Follow the [Neo4j setup and loading guide](docs/Neo4j-Setup-and-Loading.md).
 3. Run the [validation suite](docs/Validation-and-Regression.md).
 4. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
+5. Use the [backend query and aspirant contract](docs/Backend-Query-and-Aspirant-Contract.md).
 
 The original requirements sources are retained under [`docs/reference/`](docs/reference/), including the 300-question bank, structural-integrity test set, and GAS rulebook.
 
@@ -41,6 +42,8 @@ Copy the contents of `data/` to a folder named `rsa` inside the configured Neo4j
 10_load_remaining_universe_registries.cypher
 11_validate_remaining_universes.cypher
 30_integrity_validation.cypher
+42_backend_api_queries.cypher
+43_backend_demo_queries.cypher
 ```
 
 Scripts use idempotent `MERGE` operations on governed identifiers so repeat execution does not intentionally create duplicate canonical entities.
