@@ -1,6 +1,6 @@
 # RSA Career Knowledge Graph
 
-Neo4j 5.x knowledge-graph assets for the Right Step Ahead career and aspiration platform. This repository contains the ontology baselines, normalized graph data, Cypher schema/load/validation scripts, and the Google Drive-to-Neo4j ingestion foundation.
+Neo4j 5.x knowledge-graph assets for the Right Step Ahead career and aspiration platform. This repository contains the ontology baselines, normalized graph data, and Cypher schema, loading, validation, and query scripts.
 
 It intentionally contains **no web application, dashboard, tunnelling configuration, or frontend code**.
 
@@ -12,7 +12,6 @@ It intentionally contains **no web application, dashboard, tunnelling configurat
 | `data/` | Canonical CSV datasets and normalization/validation reports |
 | `ontology/` | Finalized universe ontology documents |
 | `docs/` | Requirements baseline, design decisions, migration guides, and project wiki |
-| `pipeline/` | Python and Airflow foundation for governed Google Drive ingestion |
 
 The graph represents six career universes: Science, Arts and Humanities, Commerce, Management, Law, and Interdisciplinary.
 
@@ -21,8 +20,7 @@ The graph represents six career universes: Science, Arts and Humanities, Commerc
 1. Read the [architecture overview](docs/Architecture.md).
 2. Follow the [Neo4j setup and loading guide](docs/Neo4j-Setup-and-Loading.md).
 3. Run the [validation suite](docs/Validation-and-Regression.md).
-4. Review the [pipeline foundation](pipeline/README.md).
-5. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
+4. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
 
 The original requirements sources are retained under [`docs/reference/`](docs/reference/), including the 300-question bank, structural-integrity test set, and GAS rulebook.
 
@@ -54,10 +52,10 @@ The repository supplies the governed graph foundation and query regression asset
 ## Security
 
 - Never commit Neo4j passwords or Google service-account JSON files.
-- Use a restricted pipeline writer account and a separate read-only application account.
+- Use a restricted data-loader account and a separate read-only query account.
 - Treat source revisions as immutable and publish only batches that pass validation.
 - Review the public dataset and ontology licensing before redistribution outside the project.
 
 ## Project status
 
-The database baseline and universe migrations are available. The ingestion pipeline currently handles source discovery, changed-file detection, immutable staging, workbook validation, manifest tracking, and Neo4j ingestion audit records. Per-universe workbook normalization and GraphRAG are the next development increments.
+The database baseline, normalized CSV files, universe migrations, integrity checks, and demonstration queries are available. GraphRAG retrieval and answer generation are planned future increments.

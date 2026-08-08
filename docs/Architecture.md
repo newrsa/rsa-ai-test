@@ -4,9 +4,8 @@
 
 ```mermaid
 flowchart LR
-    D[Google Drive workbooks] --> A[Airflow schedule]
-    A --> V[Python validation and normalization]
-    V --> S[Immutable batch staging]
+    D[Governed source data] --> V[Validation and normalization]
+    V --> S[Canonical CSV package]
     S --> N[(Neo4j staging)]
     N --> T[Integrity and question-bank regression]
     T --> P[(Published graph)]
@@ -26,4 +25,4 @@ flowchart LR
 
 Canonical nodes are matched using governed codes such as `universe_code`, `domain_code`, `stream_code`, and `career_outcome_code`. Loaders use `MERGE`, while constraints in `01_create_schema.cypher` protect canonical identity.
 
-The ingestion pipeline separately tracks Drive file identity, source revision, checksum, batch ID, and validation status. Reprocessing an unchanged revision is skipped.
+Source records retain workbook, sheet, row, URL, and content-hash provenance where supplied. Canonical identifiers and Neo4j constraints provide repeatable, idempotent loading.

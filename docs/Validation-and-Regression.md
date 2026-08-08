@@ -13,18 +13,6 @@ Run:
 
 `cypher/41_demo_queries_no_parameters.cypher` contains convenient demonstrations with values embedded in the query.
 
-## Pipeline tests
-
-From the repository root:
-
-```powershell
-$env:PYTHONPATH = "$PWD\pipeline"
-python -m pip install -r pipeline\requirements.txt
-python -m pytest pipeline\tests
-```
-
-The foundation tests cover source-universe recognition and idempotent manifest behaviour. Future increments should add workbook sheet contracts, canonical row counts, staging-to-published comparison, and question-bank answer expectations.
-
 ## Publication rule
 
 A source batch should be published only if:

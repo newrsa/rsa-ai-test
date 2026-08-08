@@ -8,7 +8,7 @@ Every ingested revision should retain:
 - Drive file ID and source revision;
 - source workbook, sheet, and row where available;
 - content checksum;
-- ontology and pipeline version;
+- ontology and loader version;
 - governance status;
 - load and verification timestamps.
 

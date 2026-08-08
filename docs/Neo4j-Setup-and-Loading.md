@@ -51,5 +51,5 @@ Do not delete duplicates until their labels, relationships, provenance, and gove
 Use three database identities where practical:
 
 - administrator for schema changes;
-- pipeline writer for controlled ingestion;
+- restricted loader for controlled data loading;
 - read-only GraphRAG/application user for queries.

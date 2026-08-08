@@ -5,18 +5,21 @@ on:
   pull_request:
 
 jobs:
-  pipeline-tests:
+  package-validation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -r pipeline/requirements.txt
-      - run: PYTHONPATH=pipeline python -m pytest pipeline/tests -q
+      - name: Verify required Neo4j package files
+        shell: bash
+        run: |
+          test -f cypher/01_create_schema.cypher
+          test -f cypher/30_integrity_validation.cypher
+          test -f cypher/40_question_bank_queries.cypher
+          test -f data/domains.csv
+          test -f data/streams.csv
+          test -f data/career_outcomes.csv
+          test -f docs/Neo4j-Setup-and-Loading.md
       - name: Reject committed credentials and runtime files
         shell: bash
         run: |
-          test ! -d pipeline/secrets
-          test ! -d pipeline/runtime
           ! git ls-files | grep -E '(^|/)(\.env|.*service-account.*\.json)$'
