@@ -22,6 +22,7 @@ The graph represents six career universes: Science, Arts and Humanities, Commerc
 3. Run the [validation suite](docs/Validation-and-Regression.md).
 4. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
 5. Use the [backend query and aspirant contract](docs/Backend-Query-and-Aspirant-Contract.md).
+6. Review the [source and evidence architecture](docs/Source-Evidence-Architecture.md).
 
 The original requirements sources are retained under [`docs/reference/`](docs/reference/), including the 300-question bank, structural-integrity test set, and GAS rulebook.
 
@@ -41,6 +42,10 @@ Copy the contents of `data/` to a folder named `rsa` inside the configured Neo4j
 09_migrate_remaining_universe_schemas.cypher
 10_load_remaining_universe_registries.cypher
 11_validate_remaining_universes.cypher
+12_create_evidence_schema.cypher
+13_migrate_workbook_provenance.cypher
+14_create_source_backed_assertions.cypher
+15_validate_evidence_layer.cypher
 30_integrity_validation.cypher
 42_backend_api_queries.cypher
 43_backend_demo_queries.cypher
