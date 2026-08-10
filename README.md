@@ -23,6 +23,10 @@ The graph represents six career universes: Science, Arts and Humanities, Commerc
 4. See the [GraphRAG roadmap](docs/GraphRAG-Roadmap.md).
 5. Use the [backend query and aspirant contract](docs/Backend-Query-and-Aspirant-Contract.md).
 6. Review the [source and evidence architecture](docs/Source-Evidence-Architecture.md).
+7. Run the [Codex GraphRAG Lab](docs/Codex-GraphRAG-Lab.md) for local natural-language testing.
+8. Review the [semantic enrichment layer](docs/Semantic-Enrichment-Layer.md) and its candidate-governance rules.
+9. Review the [education policy evidence layer](docs/Policy-Evidence-Layer.md) before loading policy candidates.
+10. Apply the [aspirant answer presentation contract](docs/Aspirant-Answer-Presentation-Contract.md) in every consuming application.
 
 The original requirements sources are retained under [`docs/reference/`](docs/reference/), including the 300-question bank, structural-integrity test set, and GAS rulebook.
 
@@ -46,16 +50,25 @@ Copy the contents of `data/` to a folder named `rsa` inside the configured Neo4j
 13_migrate_workbook_provenance.cypher
 14_create_source_backed_assertions.cypher
 15_validate_evidence_layer.cypher
+16_load_semantic_enrichment.cypher
+17_validate_semantic_enrichment.cypher
+18_load_all_universe_semantic_enrichment.cypher
+19_validate_all_universe_semantic_enrichment.cypher
+20_create_policy_evidence_schema.cypher
+21_load_policy_evidence_candidates.cypher
+22_validate_policy_evidence.cypher
+23_repair_policy_rule_labels.cypher (only if the pre-release candidate loader was run)
 30_integrity_validation.cypher
 42_backend_api_queries.cypher
 43_backend_demo_queries.cypher
+46_policy_evidence_queries.cypher
 ```
 
 Scripts use idempotent `MERGE` operations on governed identifiers so repeat execution does not intentionally create duplicate canonical entities.
 
 ## Current GraphRAG status
 
-The repository supplies the governed graph foundation and query regression assets. Hybrid retrieval, embeddings, answer generation, and model serving are planned work; they are not represented here as production-complete features.
+The repository supplies the governed graph foundation, query regression assets, and a local Codex GraphRAG retrieval lab. Hybrid semantic retrieval, embeddings, production answer generation, and model serving remain planned work.
 
 ## Security
 

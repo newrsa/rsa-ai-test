@@ -24,6 +24,10 @@ question
 6. Build an evidence-pack contract consumed by the answer model.
 7. Evaluate retrieval and answers against the 300-question baseline.
 
+## Implemented local baseline
+
+The Codex GraphRAG Lab now supplies persona/intent planning, reviewed read-only retrieval, evidence packets, insufficiency behavior, and a controlled semantic enrichment layer spanning all six universes. Version 2 uses 25 canonical concepts and 1,666 candidate alignments across 686 source-enriched streams, capped at three alignments per stream. Detailed subjects, skills, activities, education, work contexts, stage guidance, and source-record codes remain stream properties. See [Semantic Enrichment Layer](Semantic-Enrichment-Layer.md).
+
 ## Safety boundary
 
 The first implementation should not execute unrestricted LLM-generated Cypher. A planner should select a reviewed query family, resolve validated parameters, enforce read-only access, and apply result/time limits.

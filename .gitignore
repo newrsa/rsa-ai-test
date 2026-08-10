@@ -1,14 +1,7 @@
 .env
 .env.*
-!.env.example
+!.env.graphrag.example
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.venv/
-venv/
-*.log
-.DS_Store
-Thumbs.db
-.idea/
-.vs/
-.vscode/
+work/
+

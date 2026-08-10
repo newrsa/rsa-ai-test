@@ -1,0 +1,71 @@
+{
+  "canonical_concepts": 25,
+  "streams_enriched": 686,
+  "candidate_relationships": 1666,
+  "matched_source_records": 1505,
+  "unmatched_source_records": 905,
+  "unmatched_with_entity_identity": 31,
+  "non_entity_or_missing_identity_records": 874,
+  "canonical_streams_by_universe": {
+    "UNI-COMMERCE": 19,
+    "UNI-HUMANITIES": 162,
+    "UNI-INTERDISCIPLINARY": 178,
+    "UNI-LAW": 154,
+    "UNI-MANAGEMENT": 169,
+    "UNI-SCIENCE": 234
+  },
+  "by_universe": {
+    "UNI-COMMERCE": {
+      "enriched_streams": 19,
+      "candidate_links": 26
+    },
+    "UNI-HUMANITIES": {
+      "enriched_streams": 162,
+      "candidate_links": 438
+    },
+    "UNI-INTERDISCIPLINARY": {
+      "enriched_streams": 127,
+      "candidate_links": 351
+    },
+    "UNI-LAW": {
+      "enriched_streams": 148,
+      "candidate_links": 307
+    },
+    "UNI-MANAGEMENT": {
+      "enriched_streams": 82,
+      "candidate_links": 219
+    },
+    "UNI-SCIENCE": {
+      "enriched_streams": 148,
+      "candidate_links": 325
+    }
+  },
+  "concept_usage": {
+    "INTR-AGRI-FOOD-SYSTEMS": 5,
+    "INTR-BIO-HEALTH-TECH": 37,
+    "INTR-BUILT-ENVIRONMENT": 13,
+    "INTR-BUSINESS-LEADERSHIP": 135,
+    "INTR-CHEMICAL-MATERIALS": 20,
+    "INTR-COMMUNITY-DEVELOPMENT": 14,
+    "INTR-COMPUTING-INTELLIGENCE": 93,
+    "INTR-CREATIVE-COMMUNICATION": 196,
+    "INTR-DESIGN-INNOVATION": 74,
+    "INTR-EARTH-ENVIRONMENT": 14,
+    "INTR-EDUCATION-GUIDANCE": 77,
+    "INTR-ELECTRICAL-ELECTRONIC": 13,
+    "INTR-ENTREPRENEURSHIP": 58,
+    "INTR-ENVIRONMENT-SUSTAINABILITY": 30,
+    "INTR-FINANCE-MARKETS": 84,
+    "INTR-HEALTH-WELLBEING": 31,
+    "INTR-INDUSTRIAL-PRODUCTION": 40,
+    "INTR-LAW-JUSTICE": 145,
+    "INTR-MARINE-NAVAL": 5,
+    "INTR-MECHANICAL-SYSTEMS": 14,
+    "INTR-PEOPLE-SOCIETY": 166,
+    "INTR-PUBLIC-GOVERNANCE": 60,
+    "INTR-RESEARCH-ANALYSIS": 292,
+    "INTR-SAFETY-PROTECTION": 29,
+    "INTR-TRANSPORT-MOBILITY": 21
+  },
+  "content_hash": "2b4714880f6d518bdc5b31cb458e87e9da183ea85a3bcdab69afd8ab09111929"
+}

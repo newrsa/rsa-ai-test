@@ -1,0 +1,26 @@
+interest_code,name,aliases,description,governance_status
+INTR-MECHANICAL-SYSTEMS,Mechanical Systems,machines;machinery;engines;mechanisms;moving parts,"Designing, building, operating or improving machines and mechanical equipment.",Candidate
+INTR-COMPUTING-INTELLIGENCE,Computing and Intelligence,computers;coding;software;AI;technology;digital;data;cybersecurity,"Creating software, computational systems, data solutions or intelligent technology.",Candidate
+INTR-BUILT-ENVIRONMENT,Built Environment,buildings;construction;infrastructure;structures,"Planning, constructing and maintaining buildings and infrastructure.",Candidate
+INTR-ELECTRICAL-ELECTRONIC,Electrical and Electronic Systems,circuits;electronics;power systems;embedded systems,"Working with electricity, circuits, electronics, power or embedded systems.",Candidate
+INTR-CHEMICAL-MATERIALS,Chemicals and Materials,chemistry;materials;polymers;metals;ceramics,"Developing or transforming chemicals, materials and industrial substances.",Candidate
+INTR-BIO-HEALTH-TECH,Biology and Health Technology,medical devices;biotechnology;health technology;biology,Applying engineering and technology to biological or healthcare needs.,Candidate
+INTR-TRANSPORT-MOBILITY,Transport and Mobility,vehicles;cars;aircraft;ships;mobility,Designing or supporting vehicles and transportation systems.,Candidate
+INTR-AGRI-FOOD-SYSTEMS,Agriculture and Food Systems,farming;agricultural equipment;food processing;dairy,"Applying technology to agriculture, food production or related systems.",Candidate
+INTR-EARTH-ENVIRONMENT,Earth and Environment,environment;earth;geospatial;sustainability,"Working with environmental, earth, geographic or sustainability challenges.",Candidate
+INTR-MARINE-NAVAL,Marine and Naval Systems,ships;marine machinery;naval systems;ocean engineering,"Designing or operating ships, marine equipment and naval systems.",Candidate
+INTR-INDUSTRIAL-PRODUCTION,Industrial Production,factories;production;manufacturing;industrial systems,"Improving manufacturing, production and industrial operations.",Candidate
+INTR-SAFETY-PROTECTION,Safety and Protection,fire safety;risk prevention;protective systems,Preventing hazards and designing safer technical systems.,Candidate
+INTR-FINANCE-MARKETS,Finance and Markets,money;finance;investing;banking;markets,"Working with finance, accounting, banking, investment, insurance or markets.",Candidate
+INTR-BUSINESS-LEADERSHIP,Business and Leadership,business;management;leading teams;strategy,"Leading organisations, teams, operations, products or business strategy.",Candidate
+INTR-ENTREPRENEURSHIP,Entrepreneurship,startup;own business;self-employment;enterprise,"Creating and operating ventures, independent practices or enterprises.",Candidate
+INTR-LAW-JUSTICE,Law and Justice,law;legal work;justice;rights;courts,"Working with law, legal services, justice, rights or regulation.",Candidate
+INTR-PUBLIC-GOVERNANCE,Public Service and Governance,government;public policy;civil services;governance,"Contributing to public administration, policy, government or civic institutions.",Candidate
+INTR-CREATIVE-COMMUNICATION,Creative Communication,writing;media;storytelling;communication;content,"Creating and communicating ideas through language, media, performance or content.",Candidate
+INTR-DESIGN-INNOVATION,Design and Innovation,design;inventing;creative technology;user experience,"Designing useful products, services, experiences or visual systems.",Candidate
+INTR-PEOPLE-SOCIETY,"People, Society and Culture",people;society;culture;communities;human behaviour,"Understanding or supporting people, communities, culture and social systems.",Candidate
+INTR-EDUCATION-GUIDANCE,Education and Guidance,teaching;learning;mentoring;counselling;education,"Helping people learn, develop, choose pathways or build capabilities.",Candidate
+INTR-RESEARCH-ANALYSIS,Research and Analysis,research;investigation;analysis;solving complex questions,"Investigating questions and interpreting evidence, systems or data.",Candidate
+INTR-HEALTH-WELLBEING,Health and Wellbeing,healthcare;wellbeing;care;therapy;medicine,"Supporting physical, mental or community health and wellbeing.",Candidate
+INTR-ENVIRONMENT-SUSTAINABILITY,Environment and Sustainability,nature;climate;sustainability;conservation;environment,Protecting natural systems and developing sustainable responses to environmental challenges.,Candidate
+INTR-COMMUNITY-DEVELOPMENT,Community and Development,social impact;rural development;community development;inclusion,"Improving livelihoods, inclusion and development outcomes for communities.",Candidate

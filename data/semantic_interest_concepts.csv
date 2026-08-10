@@ -1,0 +1,13 @@
+interest_code,name,aliases,description,governance_status
+INTR-MECHANICAL-SYSTEMS,Mechanical Systems,machines;machinery;engines;mechanisms;moving parts,"Designing, building, operating or improving machines and mechanical equipment.",Candidate
+INTR-COMPUTING-INTELLIGENCE,Computing and Intelligence,computers;coding;software;AI;data;cybersecurity,"Creating software, computational systems, data solutions or intelligent technology.",Candidate
+INTR-BUILT-ENVIRONMENT,Built Environment,buildings;construction;infrastructure;structures,"Planning, constructing and maintaining buildings and infrastructure.",Candidate
+INTR-ELECTRICAL-ELECTRONIC,Electrical and Electronic Systems,circuits;electronics;power systems;embedded systems,"Working with electricity, circuits, electronics, power or embedded systems.",Candidate
+INTR-CHEMICAL-MATERIALS,Chemicals and Materials,chemistry;materials;polymers;metals;ceramics,"Developing or transforming chemicals, materials and industrial substances.",Candidate
+INTR-BIO-HEALTH-TECH,Biology and Health Technology,medical devices;biotechnology;health technology;biology,Applying engineering and technology to biological or healthcare needs.,Candidate
+INTR-TRANSPORT-MOBILITY,Transport and Mobility,vehicles;cars;aircraft;ships;mobility,Designing or supporting vehicles and transportation systems.,Candidate
+INTR-AGRI-FOOD-SYSTEMS,Agriculture and Food Systems,farming;agricultural equipment;food processing;dairy,"Applying technology to agriculture, food production or related systems.",Candidate
+INTR-EARTH-ENVIRONMENT,Earth and Environment,environment;earth;geospatial;sustainability,"Working with environmental, earth, geographic or sustainability challenges.",Candidate
+INTR-MARINE-NAVAL,Marine and Naval Systems,ships;marine machinery;naval systems;ocean engineering,"Designing or operating ships, marine equipment and naval systems.",Candidate
+INTR-INDUSTRIAL-PRODUCTION,Industrial Production,factories;production;manufacturing;industrial systems,"Improving manufacturing, production and industrial operations.",Candidate
+INTR-SAFETY-PROTECTION,Safety and Protection,fire safety;risk prevention;protective systems,Preventing hazards and designing safer technical systems.,Candidate
