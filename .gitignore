@@ -2,6 +2,10 @@
 .env.*
 !.env.graphrag.example
 __pycache__/
+.test-tmp*/
 *.py[cod]
 work/
-
+v2/staging/raw/
+v2/staging/validated/
+v2/staging/runs/
+*.part

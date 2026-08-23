@@ -1,5 +1,15 @@
 # RSA Career Knowledge Graph
 
+## RSA v2 external taxonomy pipeline
+
+The repository includes a release-pinned O*NET 30.3 ingestion pipeline for the
+separate Neo4j database `rsa-kg-v2`. Start with
+[`v2/docs/ONET-Ingestion-Pipeline.md`](v2/docs/ONET-Ingestion-Pipeline.md).
+
+Generated source and candidate data are intentionally excluded from Git. The
+pipeline downloads official public files locally, records hashes and provenance,
+produces deterministic candidate CSVs, and requires validation before loading.
+
 Neo4j 5.x knowledge-graph assets for the Right Step Ahead career and aspiration platform. This repository contains the ontology baselines, normalized graph data, and Cypher schema, loading, validation, and query scripts.
 
 It intentionally contains **no web application, dashboard, tunnelling configuration, or frontend code**.

@@ -1,0 +1,11 @@
+{
+  "release": "30.3",
+  "base_url": "https://www.onetcenter.org/dl_files/database/db_{release_underscore}_csv",
+  "license_url": "https://www.onetcenter.org/license_db.html",
+  "datasets": [
+    {"name": "occupation_data", "file": "occupation_data.csv", "required": true},
+    {"name": "essential_skills", "file": "essential_skills.csv", "required": true, "competency_type": "ESSENTIAL_SKILL"},
+    {"name": "knowledge", "file": "knowledge.csv", "required": true, "competency_type": "KNOWLEDGE"},
+    {"name": "abilities", "file": "abilities.csv", "required": true, "competency_type": "ABILITY"}
+  ]
+}
