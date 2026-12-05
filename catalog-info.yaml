@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: rsa-ai-test
+  title: RSA AI Test
+  description: AI experimentation and test harness repository
+  annotations:
+    github.com/project-slug: newrsa/rsa-ai-test
+  tags:
+    - ai
+    - testing
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/ai-platform
+  system: system:default/ai-tooling
