@@ -6,6 +6,7 @@ metadata:
   description: AI experimentation and test harness repository
   annotations:
     github.com/project-slug: newrsa/rsa-ai-test
+    backstage.io/techdocs-ref: dir:.
   tags:
     - ai
     - testing

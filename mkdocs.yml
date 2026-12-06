@@ -1,0 +1,17 @@
+site_name: RSA AI Test & Career Knowledge Graph
+nav:
+  - Home: Home.md
+  - Architecture: Architecture.md
+  - Neo4j Setup & Loading: Neo4j-Setup-and-Loading.md
+  - Schema Design: 03_schema_design.md
+  - Cypher Guide: 06_cypher_guide.md
+  - Data Governance: Data-Governance.md
+  - Source Evidence Architecture: Source-Evidence-Architecture.md
+  - Policy Evidence Layer: Policy-Evidence-Layer.md
+  - Semantic Enrichment Layer: Semantic-Enrichment-Layer.md
+  - GraphRAG Roadmap: GraphRAG-Roadmap.md
+  - Backend Query Contract: Backend-Query-and-Aspirant-Contract.md
+  - Validation & Regression: Validation-and-Regression.md
+  - GAS Rulebook v1.2: reference/RSA_GAS_Rulebook_v1.2.md
+plugins:
+  - techdocs-core
