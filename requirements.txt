@@ -1,11 +1,4 @@
-openai
-pymysql
-sqlalchemy
-numpy
-python-dotenv
-pypdf
-python-docx
-pandas
-scikit-learn
-fastapi
-uvicorn
+qdrant-client>=1.12.0
+pypdf>=5.0.0
+requests>=2.32.0
+python-dotenv>=1.0.0
