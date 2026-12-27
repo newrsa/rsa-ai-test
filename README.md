@@ -132,4 +132,3 @@ source types are introduced.
   (tune `CHUNK_SIZE` / `CHUNK_OVERLAP` in `config.py`).
 - If Ollama or Qdrant isn't running, the scripts fail with a message telling
   you which service to start.
-- Moving to a VM? See [docs/MIGRATION_TO_VM.md](docs/MIGRATION_TO_VM.md).
