@@ -1,0 +1,22 @@
+# Qdrant for the PDF vector store.
+# Local host and future VM alike:  docker compose up -d
+# Requires .env with QDRANT_API_KEY (see .env.example).
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0   # pinned for reproducibility on the VM
+    container_name: qdrant-Unstructured
+    restart: unless-stopped
+    ports:
+      - "6335:6333"   # HTTP / REST  (host 6333 was already allocated)
+      - "6336:6334"   # gRPC
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+    volumes:
+      - qdrant_pdf_storage:/qdrant/storage
+
+volumes:
+  # Reuse the existing volume (created by the earlier container) so the
+  # ingested vectors survive the rename/port change. On a fresh VM, this
+  # volume is created automatically by compose.
+  qdrant_pdf_storage:
+    name: qdrant_pdf_storage
