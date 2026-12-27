@@ -42,8 +42,7 @@ python search_pdfs.py "your question"
    python ingest_pdfs.py some/folder --source-type research_paper --document-version v2.1
    ```
 
-3. Search — either a one-off query on the command line, or queries kept in
-   `queries.txt` (one per line, `#` for comments):
+3. Search — either a one-off query on the command line:
 
    ```
    python search_pdfs.py "your query" [top_k]        # single query
