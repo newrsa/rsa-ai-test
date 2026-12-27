@@ -1,226 +1,136 @@
-# RAG Backend
+# PDF → Qdrant Vector Store (qwen3-embedding:0.6b)
 
-A production-ready **Retrieval-Augmented Generation** API built with FastAPI, PostgreSQL + pgvector, OpenAI, Claude, and AWS.
+Semantic search over PDF documents. PDFs are chunked, embedded with
+`qwen3-embedding:0.6b` via Ollama, and stored in a Qdrant collection.
+Search from the command line, a query file, or a browser UI.
 
----
+## Stack
 
-## Architecture
+- **Qdrant** — Docker container `qdrant-Unstructured` at `http://localhost:6335`,
+  data persisted in the `qdrant_pdf_storage` volume, API-key protected.
+  Auto-restarts with `restart: unless-stopped`; defined in `docker-compose.yml`.
+- **Ollama** — local embedding server at `http://localhost:11434`, model
+  `qwen3-embedding:0.6b` (1024-dim vectors, cosine distance).
 
-```
-Client
-  │
-  ▼
-FastAPI (ECS / EC2)
-  ├── POST /documents   → S3 (raw file) + PostgreSQL (chunks + embeddings)
-  └── POST /query       → pgvector similarity search → OpenAI / Claude → answer
-```
-
-| Component       | Technology                          |
-|-----------------|-------------------------------------|
-| API             | Python 3.11 + FastAPI               |
-| Embeddings      | OpenAI text-embedding-3-large       |
-| LLMs            | OpenAI GPT-4o · Anthropic Claude    |
-| Vector store    | PostgreSQL 16 + pgvector            |
-| Object storage  | AWS S3                              |
-| Compute         | AWS ECS on EC2                      |
-| CI/CD           | GitHub Actions                      |
-
----
-
-## Quick Start (local)
-
-### Prerequisites
-- Docker & Docker Compose
-- Python 3.11+
-- AWS credentials (or LocalStack for S3 emulation)
-
-### 1. Clone & configure
+## Quick start
 
 ```bash
-git clone https://github.com/your-org/rag-backend.git
-cd rag-backend
-cp .env.example .env
-# Fill in .env with your API keys
-```
+# 1. Qdrant
+cp .env.example .env        # then set QDRANT_API_KEY to a real secret
+docker compose up -d
 
-### 2. Start the database
+# 2. Embeddings
+ollama pull qwen3-embedding:0.6b
 
-```bash
-docker-compose -f docker/docker-compose.yml up -d db
-```
-
-### 3. Set up the schema
-
-```bash
+# 3. Python deps
 pip install -r requirements.txt
-python scripts/setup_db.py
+
+# 4. Ingest your PDFs (put them in pdfs/ first)
+python ingest_pdfs.py
+
+# 5. Search
+python search_pdfs.py "your question"
 ```
 
-### 4. Run the API
+## Usage
 
-```bash
-uvicorn app.main:app --reload
-```
+1. Put PDF files into `pdfs/`.
+2. Ingest (incremental — only new or changed files are embedded):
 
-API docs: http://localhost:8000/api/v1/docs
+   ```
+   python ingest_pdfs.py            # uses ./pdfs
+   python ingest_pdfs.py some/folder --source-type research_paper --document-version v2.1
+   ```
 
-### 5. (Optional) Seed sample documents
+3. Search — either a one-off query on the command line, or queries kept in
+   `queries.txt` (one per line, `#` for comments):
 
-```bash
-python scripts/seed_data.py
-```
+   ```
+   python search_pdfs.py "your query" [top_k]        # single query
+   python search_pdfs.py                             # run all queries in queries.txt
+   ```
 
----
+   Results print as a Q&A block: your query as **Q**, the retrieved passages
+   as **A**, each with source, page, section, score, and a text preview.
 
-## API Reference
+4. **Or use the browser UI** — serve the folder over HTTP and open it:
 
-### Upload a document
+   ```
+   python -m http.server 8000
+   ```
 
-```bash
-curl -X POST http://localhost:8000/api/v1/documents \
-  -H "Authorization: Bearer <token>" \
-  -F "file=@my_document.pdf" \
-  -F 'metadata={"source":"manual"}'
-```
+   then browse to `http://localhost:8000/ui.html`. (Opening `ui.html`
+   directly as a file doesn't work in most browsers — the page's origin is
+   `null` and Ollama/Qdrant reject it.) The Ollama/Qdrant URLs, model, and
+   API key are editable at the top and remembered between visits.
 
-### Query
+## Configuration
 
-```bash
-curl -X POST http://localhost:8000/api/v1/query \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "question": "What is the main topic of the document?",
-    "provider": "openai",
-    "top_k": 5
-  }'
-```
+`config.py` reads environment variables (also loaded from `.env` via
+python-dotenv):
 
-Response:
+| Env var | Default | Purpose |
+|---|---|---|
+| `OLLAMA_URL` | `http://localhost:11434` | Ollama server address |
+| `EMBED_MODEL` | `qwen3-embedding:0.6b` | Embedding model tag |
+| `QDRANT_URL` | `http://localhost:6335` | Qdrant server address |
+| `QDRANT_API_KEY` | *(none)* | Qdrant API key (must match compose `.env`) |
+| `QDRANT_COLLECTION` | `pdfs` | Collection name |
 
-```json
-{
-  "answer": "The document covers...",
-  "question": "What is the main topic...",
-  "provider": "openai",
-  "sources": [
-    {
-      "chunk_id": "...",
-      "document_id": "...",
-      "filename": "my_document.pdf",
-      "chunk_index": 3,
-      "content": "...",
-      "similarity": 0.921
-    }
-  ],
-  "cited_documents": ["my_document.pdf"]
-}
-```
+## Incremental ingestion
 
-### Batch query
+`ingestion_manifest.json` (per-machine, gitignored) records each ingested
+file's SHA-256. On later runs:
 
-```bash
-curl -X POST http://localhost:8000/api/v1/query/batch \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "questions": [
-      {"question": "First question"},
-      {"question": "Second question", "provider": "claude"}
-    ]
-  }'
-```
+- **Unchanged file** → skipped; existing chunks are never overwritten.
+- **New file** → its chunks are added; existing chunks untouched.
+- **Changed file** → only that file's old points are deleted (filtered by
+  `source_name`) and replaced with fresh ones.
 
----
+## Chunk schema (Qdrant payload)
 
-## Testing
+Mandatory core fields (all chunks):
 
-```bash
-pytest -v                               # run all tests
-pytest tests/test_chunker.py -v        # unit tests only (no DB needed)
-pytest --cov=app --cov-report=html     # coverage report → htmlcov/index.html
-```
+| Field | Example |
+|---|---|
+| `chunk_id` | `"7b142e2d-c101-4a17-bada-d086688a53da"` (UUID) |
+| `source_id` | SHA-256 of the source file |
+| `source_name` | `"NEP_Final_English_0.pdf"` |
+| `source_type` | `regulatory` \| `research_paper` \| `transcript` \| `spreadsheet` \| `webinar` |
+| `ingestion_date` | `"2026-12-27"` |
+| `chunk_index` | `3` |
+| `text` | actual chunk content |
 
----
+Document (PDF) extensions:
 
-## Deployment (ECS)
+| Field | Example |
+|---|---|
+| `page_number` | `12` |
+| `section_title` | `"Skill Requirements"` (heuristic from first short line) |
+| `document_version` | `"v1.0"` |
 
-Deployment is fully automated via GitHub Actions:
+Defaults for `--source-type` and `--document-version` live in `config.py`.
+Audio/video and spreadsheet extensions can be added the same way when those
+source types are introduced.
 
-1. Push to `main` → CI runs (lint + tests)
-2. Docker image is built and pushed to ECR
-3. ECS task definition is updated with the new image
-4. ECS service is updated (rolling deployment)
-
-### Required GitHub Secrets
-
-| Secret                  | Description                    |
-|-------------------------|--------------------------------|
-| `AWS_ACCESS_KEY_ID`     | IAM user with ECR + ECS access |
-| `AWS_SECRET_ACCESS_KEY` | IAM secret                     |
-
-All application secrets (OpenAI key, DB URL, etc.) are stored in **AWS Secrets Manager** and injected into the ECS task at runtime — they never touch GitHub.
-
-### Manual deploy
-
-```bash
-# Build
-docker build -f docker/Dockerfile -t rag-backend:local .
-
-# Run locally
-docker run -p 8000:8000 --env-file .env rag-backend:local
-```
-
----
-
-## Adding a New LLM Provider
-
-1. Create `app/core/providers/your_provider.py` implementing `BaseLLM`
-2. Register it in `app/core/llm.py` in `get_llm()`
-3. Add API key to `.env.example` and `app/config.py`
-4. Update `LLMProvider` type alias in `app/core/llm.py`
-
----
-
-## Project Structure
+## Repository layout
 
 ```
-rag-backend/
-├── app/
-│   ├── main.py                  FastAPI app factory
-│   ├── config.py                Pydantic Settings
-│   ├── dependencies.py          Auth + DB injection
-│   ├── api/routes/
-│   │   ├── documents.py         Upload / list / delete
-│   │   ├── query.py             RAG query + batch
-│   │   └── health.py            Health probes
-│   ├── core/
-│   │   ├── chunker.py           Text → chunks
-│   │   ├── embeddings.py        OpenAI embeddings
-│   │   ├── llm.py               OpenAI + Claude LLMs
-│   │   └── retriever.py         pgvector search
-│   ├── db/
-│   │   ├── database.py          Async SQLAlchemy engine
-│   │   ├── models.py            Document + Chunk ORM
-│   │   └── migrations/          SQL migration files
-│   ├── services/
-│   │   ├── document_service.py  Ingest pipeline
-│   │   ├── s3_service.py        S3 upload / download
-│   │   └── rag_service.py       Query pipeline
-│   └── schemas/                 Pydantic I/O models
-├── tests/                       pytest test suite
-├── scripts/                     setup_db.py, seed_data.py
-├── docker/                      Dockerfile + docker-compose
-├── infra/                       ECS task definition
-├── .github/workflows/           CI + deploy pipelines
-├── .env.example                 Environment variable template
-├── CLAUDE.md                    AI coding context
-└── pyproject.toml               Ruff + mypy + pytest config
+.
+├── config.py            # URLs, model, collection, chunking, schema defaults
+├── ingest_pdfs.py       # extract → chunk → embed → upsert (incremental)
+├── search_pdfs.py       # CLI search with Q&A output
+├── ui.html              # browser search UI (serve over HTTP)
+├── requirements.txt     # Python dependencies
+├── docker-compose.yml   # Qdrant service (pinned image, API key, volume)
+├── .env.example         # template for QDRANT_API_KEY
+└── pdfs/                # your documents
 ```
 
----
+## Notes
 
-## License
-
-MIT
-"# rsa-ai-test" 
+- Chunking: 900 characters per chunk with 150-character overlap
+  (tune `CHUNK_SIZE` / `CHUNK_OVERLAP` in `config.py`).
+- If Ollama or Qdrant isn't running, the scripts fail with a message telling
+  you which service to start.
+- Moving to a VM? See [docs/MIGRATION_TO_VM.md](docs/MIGRATION_TO_VM.md).
